@@ -84,6 +84,10 @@ class Problem:
 def manhattan(a, b):
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
+def state_space_size(problem):
+    """Upper bound on the number of states (x, y, charge)."""
+    return problem.width * problem.height * (problem.capacity + 1)
+
 
 def position_reachable(width, height, shelves, start, goal):
     """True if goal is reachable from start ignoring the battery."""
