@@ -32,17 +32,17 @@
 
 ## 3. Problem Definition  [M1]
 
-- **Assumptions:** [TODO: grid W x H, 4-neighbourhood, deterministic, recharge = full, only at station, start with full battery]
-- **Objective / cost function:** [TODO: minimise number of time steps; each move and each recharge costs 1]
-- **Baselines (if any):** [TODO: position-only shortest path]
+- - **Assumptions:** The warehouse is a W x H grid (8 x 8 in our experiments) with fixed shelves. The AGV moves in the 4-neighbourhood and every move is deterministic. It starts with a full battery. Recharging is only possible on a charging station, restores the battery to full capacity B, and is not allowed when the battery is already full.
+- **Objective / cost function:** Minimise the number of time steps. Every move and every recharge step costs 1.
+- **Baselines (if any):** Position-only shortest path: follow the BFS route on (x, y) while ignoring the battery, recharge whenever the route passes a station, and mark the route infeasible if the battery runs out.
 
 - **Hypotheses (write them BEFORE running the experiments, then confirm/refute in §6-§7):**
-  - H1: [TODO e.g. the position-only baseline has a lower feasible rate than the battery-aware search for small/medium B, and the gap closes for large B]
-  - H2: [TODO e.g. A* expands fewer nodes than BFS at every B, with the same plan cost]
-  - H3: [TODO e.g. when the baseline is feasible it is almost always as short as the optimal plan (RQ3), because it only loses time by recharging when it is not needed]
+  - H1: The position-only baseline has a lower feasible rate than the battery-aware search for small and medium battery capacities, and the gap closes for large capacities.
+  - H2: A* expands fewer nodes than BFS at every capacity, while both return plans of the same length.
+  - H3: When the baseline is feasible, its plan is almost as short as the optimal plan; the difference comes only from unnecessary recharge steps.
   - (The grade does not depend on how many hypotheses are right; it depends on documenting whether they were confirmed or refuted.)
 
-Formalisation: [TODO: state (x,y,charge); initial state; goal test; actions; transition model; cost; infeasibility detection (search space exhausted => no feasible route for that capacity)]
+Formalisation: A state is (x, y, charge) with 0 <= charge <= B. The initial state is the start cell with charge B. The goal test is position = goal (with charge >= 0). The actions are U, D, L, R (legal if charge > 0 and the target cell is free) and C (legal only on a station with charge < B). A move goes to the neighbouring cell and decreases the charge by 1; C sets the charge to B. Every action costs 1. A problem is infeasible for a given B if the search exhausts all reachable states without reaching the goal. The state space has at most W * H * (B + 1) states.
 
 ## 4. Method  [M2 + M3]
 
