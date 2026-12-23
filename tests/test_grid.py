@@ -53,6 +53,8 @@ class TestGrid(unittest.TestCase):
             self.assertGreaterEqual(manhattan(p.start, p.goal), 8)
             self.assertNotIn(p.start, p.shelves)
 
-
+    def test_two_stations(self):
+        p = make_instance(1, n_stations=2)
+        self.assertEqual(len(p.stations), 2)
 if __name__ == "__main__":
     unittest.main()
