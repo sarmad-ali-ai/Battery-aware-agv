@@ -23,7 +23,11 @@
   - RQ1: When does explicitly modelling the battery change the best feasible route?
   - RQ2: How much does A* reduce the search effort relative to BFS at different battery capacities?
   - RQ3: When the position-only baseline does find a feasible route, how many extra time steps does it need compared with the optimal battery-aware plan?
-- **Contributions** (bullet list): [TODO: e.g. formalisation, BFS/A* on (x,y,charge), baseline, validation, experiments]
+- **Contributions:**
+  - A formalisation of battery-aware AGV navigation as a search problem over states (x, y, charge), with a validator that checks every action and recharge event.
+  - Battery-aware BFS and A* (Manhattan heuristic, admissible and consistent) over the extended state space.
+  - A position-only shortest-path baseline that ignores the battery, used to measure what battery modelling adds.
+  - An experimental study over 30 seeded maps and battery capacities B = 3..12, measuring feasible rate, total time steps, expanded nodes and the extra cost of the baseline.
 
 ## 2. Related Work / Background  [M2]
 
