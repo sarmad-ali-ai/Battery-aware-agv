@@ -8,7 +8,7 @@
 - **Title:** Battery-Aware AGV Navigation: BFS vs A* vs a Position-Only Baseline
 - **Course / Topic:** AI2a --- Search
 - **Team:** [TODO: names + student IDs of the 4 members]
-- **Repository:** [TODO: GitHub URL]
+- **Repository:** https://github.com/sarmad-ali-ai/Battery-aware-agv
 
 ## Abstract (≈ 150--250 words)  [M4, write LAST]
 
@@ -88,7 +88,7 @@ Include at least one plot/table that directly addresses each research question.
 
 ## Reproducibility Checklist  [M1]
 
-- [ ] Public repository link included
+- [x] Public repository link included
 - [ ] `README` includes setup (e.g. dependencies) + run instructions
 - [ ] Each member has non-trivial commits
 - [ ] Presentation slides
